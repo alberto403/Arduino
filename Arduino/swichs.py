@@ -17,17 +17,18 @@ def button_debounce(button, debounce):
     else:
         return None
 
+# Retorna uma string binaria e acende os leds ao acionar os swichs
 def dip_read(inputs, outputs):
-    binary = [0, 0, 0, 0]
+    binary = ""
 
     for i, (input_pin, output_pin) in enumerate(zip(inputs, outputs)):
         bit = input_pin.read()
         if bit:
             output_pin.write(0)
-            binary[i] = 0
+            binary += "0"
         else:
             output_pin.write(1)
-            binary[i] = 1
+            binary += "1"
     return binary
 
 #Verifica se o butao foi precionado
@@ -56,7 +57,7 @@ def button_start(button, inputs, outputs, freq, debounce, use_pullup):
 
             # Detecta borda de pull up
             if pressed and not last_pressed:
-                print("Binary = {}{}{}{}".format(*binary))    
+                print(binary)    
             
             # Atualiza estado anterior
             last_pressed = pressed
